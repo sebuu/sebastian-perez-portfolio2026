@@ -6,7 +6,7 @@
 const PROFILE = {
   initials: "SP",
   name: "Sebastian Perez",
-  nick: "Basti",
+  nick: "Seb",
   photo: "images/profile.jpg",
   role: "BS Computer Science · 4th Year",
   school: "Holy Angel University",
