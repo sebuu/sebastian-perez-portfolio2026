@@ -1,6 +1,6 @@
 /* ============ EDIT YOUR DATA HERE ============
-   Add, remove, or edit entries in PROJECTS, EXPERIENCE, and CERTS freely —
-   everything below renders itself from these arrays.
+   Add, remove, or edit entries in PROJECTS, EXPERIENCE, EDUCATION, and CERTS freely.
+   Everything below renders itself from these arrays.
    Project screenshots live in the /images folder next to this file. */
 
 const PROFILE = {
@@ -11,18 +11,39 @@ const PROFILE = {
   role: "BS Computer Science · 4th Year",
   school: "Holy Angel University",
   grad: "Expected 2027",
-  status: "Open to Internship & Full-time roles",
-  intro: "4th-year Computer Science student at Holy Angel University with a passion for building things with code, from machine learning models to full-stack apps. I was a part-time barista before this — it taught me to stay fast, sharp, and reliable under pressure, habits I bring into every project.",
+  intro: "4th-year Computer Science student at Holy Angel University with a passion for building things with code, from machine learning models to full-stack apps. I was a part-time barista before this, and it taught me to stay fast, sharp, and reliable under pressure, habits I bring into every project.",
   email: "sebastianperezz1124@gmail.com",
   linkedin: "https://linkedin.com/in/sebastian-perez-136a39327",
   github: "https://github.com/sebuu"
 };
 
+const EDUCATION = [
+  {
+    dates: "2023 to 2027 (Expected)",
+    title: "Holy Angel University",
+    sub: "BS Computer Science",
+  }
+];
+
 const EXPERIENCE = [
-  { dates: "2023 – 2027 (Expected)", title: "Holy Angel University", sub: "BS Computer Science" },
-  { dates: "Mar 2026 – Apr 2026", title: "Servus Technologies", sub: "IT Technician · Angeles City, Pampanga" },
-  { dates: "Apr 2026 – Oct 2026", title: "Espazzio Brew Lounge", sub: "Part-Time Barista · Angeles City, Pampanga" },
-  { dates: "Dec 2024 – Mar 2026", title: "HubSpot Coffee", sub: "Part-Time Barista · Angeles City, Pampanga" }
+   {
+    dates: "Mar 2026 to Apr 2026",
+    title: "Servus Technologies",
+    sub: "IT Technician · Angeles City, Pampanga",
+    desc: "Managed the deployment and testing of enterprise servers for the BPI Branch Tellering Server Upgrade Project, troubleshot BEA machines and Olivetti printers, and collaborated with the team to hit project milestones."
+  },
+  {
+    dates: "Apr 2026 to Oct 2026",
+    title: "Espazzio Brew Lounge",
+    sub: "Part-Time Barista · Angeles City, Pampanga",
+    desc: "Adapted quickly to new menus and recipes, handled POS transactions and cash with strict accuracy, and kept a clean workspace while delivering fast, friendly service."
+  },
+  {
+    dates: "Dec 2024 to Mar 2026",
+    title: "HubSpot Coffee",
+    sub: "Part-Time Barista · Angeles City, Pampanga",
+    desc: "Mastered espresso machine operation and milk steaming, and managed POS transactions with speed, accuracy, and active customer service."
+  }
 ];
 
 const PROJECTS = [
@@ -38,7 +59,7 @@ const PROJECTS = [
     title: "BingeBox", badge: "School Project",
     img: "images/bingebox.png",
     role: "Developer",
-    blurb: "A personal watchlist for movies and TV — log what you’re watching, rate it, and leave notes, even across rewatches.",
+    blurb: "A personal watchlist for movies and TV: log what you’re watching, rate it, and leave notes, even across rewatches.",
     tech: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Docker"],
     link: "https://github.com/sebuu/BingeBox_Perez"
   },
@@ -68,7 +89,7 @@ const CERTS = [
   { title: "AI Fundamentals with IBM SkillsBuild", issuer: "Cisco", date: "Mar 2026" },
   { title: "Artificial Intelligence Fundamentals", issuer: "IBM SkillsBuild", date: "Mar 2026" },
   { title: "Data Analytics Essentials", issuer: "Cisco", date: "Mar 2026" },
-  { title: "AWS Academy Graduate — Cloud Foundations", issuer: "AWS", date: "Mar 2026" }
+  { title: "AWS Academy Graduate: Cloud Foundations", issuer: "AWS", date: "Mar 2026" }
 ];
 
 /* ============ render (no need to edit below) ============ */
@@ -97,6 +118,20 @@ function linkRow(link) {
     : `<div class="no-link">Private repository</div>`;
 }
 
+const timelineBlock = (heading, items) => `
+  <div class="timeline">
+    <h2 class="reveal">${heading}</h2>
+    ${items.map(e => `
+      <div class="tl-item reveal">
+        <div class="tl-dates">${e.dates}</div>
+        <div class="tl-body">
+          <strong>${e.title}</strong>
+          <span class="tl-sub">${e.sub}</span>
+          ${e.desc ? `<p class="tl-desc">${e.desc}</p>` : ""}
+        </div>
+      </div>`).join("")}
+  </div>`;
+
 const home = `
   <div class="hero-track" id="heroTrack">
     <div class="hero-stage" id="heroStage">
@@ -105,7 +140,6 @@ const home = `
         <h1 class="rise" style="--d:.2s">${PROFILE.name}</h1>
         <p class="sub rise" style="--d:.3s">${PROFILE.school} · ${PROFILE.grad}</p>
         <div class="hero-actions rise" style="--d:.4s">
-          <a class="play-btn" href="#projects" aria-label="View projects"><svg><use href="#i-play"/></svg></a>
           <a class="icon-btn" href="${PROFILE.github}" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
           <a class="icon-btn" href="${PROFILE.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
           <a class="icon-btn" href="mailto:${PROFILE.email}" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
@@ -125,13 +159,9 @@ const home = `
       <div class="scroll-hint" id="scrollHint"><span></span>Scroll</div>
     </div>
   </div>
-  <div class="timeline">
-    <h2 class="reveal">Experience & Education</h2>
-    ${EXPERIENCE.map(e => `
-      <div class="tl-item reveal">
-        <div class="tl-dates">${e.dates}</div>
-        <div class="tl-body"><strong>${e.title}</strong><span>${e.sub}</span></div>
-      </div>`).join("")}
+  <div class="timeline-wrap">
+    ${timelineBlock("Experience", EXPERIENCE)}
+    ${timelineBlock("Education", EDUCATION)}
   </div>`;
 
 const projects = `
@@ -165,7 +195,7 @@ const certifications = `
   </div>`;
 
 const contact = `
-  <div class="section-head reveal"><h2>Contact</h2><p>${PROFILE.status}</p></div>
+  <div class="section-head reveal"><h2>Contact</h2><p></p></div>
   <div class="contact-grid">
     <a class="contact-row reveal" href="mailto:${PROFILE.email}">
       <svg><use href="#i-mail"/></svg>
@@ -254,7 +284,7 @@ function updateProgress() {
 window.addEventListener("scroll", updateProgress, { passive: true });
 updateProgress();
 
-/* hero: pinned scroll transition (photo shrinks into the "Hello, I'm Basti" section) */
+/* hero: pinned scroll transition (photo shrinks into the "Hello, I'm Seb" section) */
 const homeEl = document.getElementById("home");
 const track = document.getElementById("heroTrack"), stage = document.getElementById("heroStage");
 const photo = document.getElementById("heroPhoto"), heroCopy = document.getElementById("heroCopy");
