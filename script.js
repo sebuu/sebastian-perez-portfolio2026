@@ -61,7 +61,7 @@ const PROJECTS = [
     role: "Developer",
     blurb: "A personal watchlist for movies and TV: log what you’re watching, rate it, and leave notes, even across rewatches.",
     tech: ["React", "Vite", "Node.js", "Express", "PostgreSQL", "Docker"],
-    link: "https://github.com/sebuu/BingeBox_Perez"
+    link: "https://sebuu.github.io/BingeBox_Perez/"
   },
   {
     title: "Warmly", badge: "School Project",
