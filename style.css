@@ -57,7 +57,7 @@ main{margin-left:14.5rem;flex:1;min-width:0;width:calc(100% - 14.5rem);padding:0
 .hello-copy .intro{font-size:1.05rem;line-height:1.75;}
 .slot,.scroll-hint{display:none;}
 .rise{opacity:0;animation:rise .9s cubic-bezier(.22,.9,.3,1) var(--d,0s) forwards;}
-@keyframes rise{from{opacity:0;transform:translateY(1.5rem);}to{opacity:1;transform:none;}}
+@keyframes rise{from{opacity:0;translate:0 1.5rem;}to{opacity:1;translate:0 0;}}
 @keyframes hint{0%{transform:scaleY(0);opacity:1;}60%{transform:scaleY(1);opacity:1;}100%{transform:scaleY(1);opacity:0;}}
 @media (prefers-reduced-motion: reduce){.rise{animation:none;opacity:1;}}
 
